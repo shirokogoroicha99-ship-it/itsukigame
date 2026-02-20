@@ -1,0 +1,1263 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>算数バトル：樹の覚醒（全部入り＋天使解説）</title>
+<style>
+:root{
+  --bg:#05070e; --panel:#0b1224; --stroke:rgba(255,255,255,.12);
+  --text:#eaf0ff; --muted:#9fb0d0; --accent:#4aa3ff; --good:#30d58a; --bad:#ff5c7a; --gold:#ffd76a;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; color:var(--text); font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+  background: radial-gradient(1100px 700px at 20% 0%, #132a5b 0%, var(--bg) 55%);
+  overflow-x:hidden;
+}
+.wrap{max-width:560px;margin:0 auto;padding:14px 12px 120px;}
+.top{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px;}
+.brand{font-weight:1000; letter-spacing:.4px; font-size:18px; display:flex; align-items:center; gap:8px;}
+.badge{display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border-radius:999px;
+  border:1px solid var(--stroke); background:rgba(0,0,0,.14); color:var(--muted); font-weight:900; font-size:12px;}
+.spark{width:10px;height:10px;border-radius:50%;background:var(--accent); box-shadow:0 0 16px rgba(74,163,255,.55)}
+.grid{display:grid; gap:10px;}
+.card{
+  background:rgba(11,18,36,.92); border:1px solid var(--stroke); border-radius:18px;
+  padding:12px; box-shadow:0 16px 44px rgba(0,0,0,.35);
+}
+.row{display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
+.btn{
+  border:none; cursor:pointer; user-select:none;
+  padding:12px 14px; border-radius:14px; font-weight:1000; color:#fff;
+  background:linear-gradient(180deg,#2f6dff 0%,#1c4fd6 100%);
+  box-shadow:0 12px 26px rgba(46,109,255,.22);
+}
+.btn:active{transform:translateY(1px)}
+.btn.secondary{background:#223150; box-shadow:none;}
+.btn.warn{background:linear-gradient(180deg,#ff5c7a 0%,#d61c4f 100%);}
+.btn.gold{background:linear-gradient(180deg,#ffd76a 0%,#ffb800 100%); color:#1a1403; box-shadow:0 12px 26px rgba(255,215,106,.18)}
+.btn.block{width:100%}
+.small{font-size:12px;color:var(--muted); line-height:1.6}
+.big{font-size:40px; font-weight:1100; letter-spacing:1px; margin:10px 0 6px;}
+.sub{font-size:13px; color:var(--muted); margin-top:2px;}
+.hr{height:1px; background:rgba(255,255,255,.08); margin:12px 0;}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.pill{background:rgba(0,0,0,.18); border:1px solid rgba(255,255,255,.10); border-radius:14px; padding:10px 12px;}
+.pill b{display:block;font-size:18px;margin-top:2px;}
+
+/* Battle */
+.hud{display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; align-items:center;}
+.chip{display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border-radius:999px;
+  border:1px solid rgba(255,255,255,.12); background:rgba(0,0,0,.12); font-weight:1000; font-size:12px;}
+.boss{font-size:54px; margin:6px 0 0;}
+.bar{height:14px; border-radius:999px; background:rgba(0,0,0,.25); border:1px solid rgba(255,255,255,.10); overflow:hidden;}
+.bar>div{height:100%; width:0%; background:linear-gradient(90deg,var(--bad),#ffb800,var(--good)); transition:.18s;}
+.answer{
+  width:100%; font-size:38px; padding:12px 14px; border-radius:16px;
+  border:1px solid rgba(255,255,255,.14); background:rgba(0,0,0,.25); color:#63f3ff;
+  outline:none; text-align:center;
+}
+.toast{
+  display:none; margin-top:10px; padding:10px 12px; border-radius:14px; font-weight:1000;
+  border:1px solid rgba(255,255,255,.14); background:rgba(0,0,0,.18);
+}
+.toast.good{border-color:rgba(48,213,138,.30); color:var(--good); background:rgba(48,213,138,.10);}
+.toast.bad{border-color:rgba(255,92,122,.30); color:var(--bad); background:rgba(255,92,122,.08);}
+.toast.cheer{border-color:rgba(74,163,255,.30); color:var(--accent); background:rgba(74,163,255,.10);}
+.flash{animation:flash .14s ease-out;}
+@keyframes flash{0%{filter:brightness(2)}100%{filter:brightness(1)}}
+.shake{animation:shake .18s linear 0s 2;}
+@keyframes shake{0%{transform:translateX(0)}25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}100%{transform:translateX(0)}}
+.pop{animation:pop .20s ease-out;}
+@keyframes pop{0%{transform:scale(.92)}70%{transform:scale(1.06)}100%{transform:scale(1)}}
+
+/* Lists */
+.list{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+@media (max-width:380px){ .list{grid-template-columns:1fr;} }
+.item{background:rgba(0,0,0,.18); border:1px solid rgba(255,255,255,.10); border-radius:16px; padding:10px 12px;}
+.item h3{margin:0; font-size:14px;}
+.item .meta{margin-top:6px; color:var(--muted); font-size:12px; line-height:1.5}
+.rar{display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:1100;}
+.dot{width:8px;height:8px;border-radius:50%}
+.dot.c{background:rgba(255,255,255,.25)}
+.dot.r{background:rgba(74,163,255,.75)}
+.dot.sr{background:rgba(255,215,106,.90)}
+
+/* Modal */
+.modal{
+  position:fixed; inset:0;
+  display:none;
+  align-items:flex-end; justify-content:center;
+  background:rgba(0,0,0,.55);
+  z-index:2000;
+  pointer-events:none;
+}
+.modal.show{
+  display:flex;
+  pointer-events:auto;
+}
+.sheet{
+  width:min(560px, 100%); border-radius:18px 18px 0 0;
+  background:rgba(11,18,36,.98); border:1px solid rgba(255,255,255,.12);
+  padding:14px 12px 16px; box-shadow:0 -18px 60px rgba(0,0,0,.55);
+}
+.sheet h2{margin:0; font-size:18px; font-weight:1100;}
+.goal{
+  margin-top:10px; padding:10px 12px; border-radius:16px;
+  background:rgba(0,0,0,.18); border:1px solid rgba(255,255,255,.10);
+}
+.goal b{color:var(--gold)}
+
+/* Tabs */
+.tabs{
+  position:fixed; left:0; right:0; bottom:0;
+  z-index:9999;
+  padding:10px 10px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(5,7,14,.82); backdrop-filter: blur(10px);
+  border-top:1px solid rgba(255,255,255,.10);
+}
+.tabbar{max-width:560px;margin:0 auto; display:grid; grid-template-columns:repeat(5,1fr); gap:8px;}
+.tab{padding:10px 8px; border-radius:14px; border:1px solid rgba(255,255,255,.10);
+  background:rgba(0,0,0,.16); color:var(--muted); font-weight:1000; font-size:12px; text-align:center;}
+.tab.active{background:rgba(74,163,255,.18); color:var(--text); border-color:rgba(74,163,255,.30)}
+
+/* ✅ Time bar (30秒用) */
+#timeBarWrap{
+  background: rgba(0,0,0,.25);
+  border:1px solid rgba(255,255,255,.10);
+}
+#timeBar{
+  height:100%;
+  width:0%;
+  background: linear-gradient(90deg,#4aa3ff,#30d58a);
+  transition: width .1s linear;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">⚔️ 算数バトル：樹の覚醒 <span class="badge"><span class="spark"></span><span id="modeLabel">ホーム</span></span></div>
+    <div class="row">
+      <button class="btn secondary" id="angelBtn">😇 解説ON</button>
+      <button class="btn secondary" id="muteBtn">🔊 ON</button>
+      <button class="btn secondary" id="saveBtn">保存</button>
+      <button class="btn warn" id="resetBtn">リセット</button>
+    </div>
+  </div>
+
+  <!-- HOME -->
+  <div class="grid" id="view_home">
+    <div class="card">
+      <div class="small">
+        <b>テンキーOK</b>／答え入力→<b>Enter</b>で攻撃。<br>
+        ミス2回で<b>「樹かんばれ🔥」</b>。間違えたら<b>天使が優しく解説</b>するで。
+      </div>
+      <div class="hr"></div>
+      <div class="kpi">
+        <div class="pill"><span class="small">Lv</span><b id="lv">1</b></div>
+        <div class="pill"><span class="small">コイン</span><b id="coins">0</b></div>
+        <div class="pill"><span class="small">称号</span><b id="title">なし</b></div>
+      </div>
+      <div class="hr"></div>
+      <button class="btn block" id="go_story">🧭 ストーリー（ボス撃破で次へ）</button>
+      <div class="row" style="margin-top:8px;">
+        <button class="btn block gold" id="go_time">⏱ 30秒タイムアタック</button>
+      </div>
+      <div class="row" style="margin-top:8px;">
+        <button class="btn block secondary" id="go_endless">♾ エンドレス（ミックス）</button>
+      </div>
+      <div class="row" style="margin-top:8px;">
+        <button class="btn block secondary" id="go_practice">🎯 練習（苦手だけ）</button>
+      </div>
+      <div class="row" style="margin-top:8px;">
+        <button class="btn block secondary" id="go_gacha">🎰 ガチャへ</button>
+      </div>
+      <div class="row" style="margin-top:8px;">
+        <button class="btn block secondary" id="go_rank">🏁 ランキングへ</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row" style="justify-content:space-between;">
+        <div class="chip">📅 今日の任務</div>
+        <div class="chip">🎁 報酬：<b id="dailyReward">+0</b></div>
+      </div>
+      <div class="big" style="font-size:26px;margin:10px 0 0;" id="dailyText">--</div>
+      <div class="sub" id="dailySub">--</div>
+      <div class="hr"></div>
+      <button class="btn secondary block" id="claimDaily">受け取る</button>
+      <div class="small" style="margin-top:8px;">※達成したら「受け取る」が押せる。毎日1回更新（この端末内）。</div>
+    </div>
+  </div>
+
+  <!-- BATTLE -->
+  <div class="grid" id="view_battle" style="display:none;">
+    <div class="card" id="battleCard">
+      <div class="hud">
+        <div class="chip">👾 <b id="bossName">--</b></div>
+        <div class="chip">⏱ <b id="timer">--</b></div>
+        <div class="chip">🎯 <b id="goalText">--</b></div>
+      </div>
+      <div class="hud" style="margin-top:6px;">
+        <div class="chip">🔥 コンボ：<b id="combo">0</b></div>
+        <div class="chip">✅ 正解：<b id="correctHud">0</b></div>
+        <div class="chip">⭐ スコア：<b id="scoreHud">0</b></div>
+      </div>
+      <div class="boss" id="bossEmoji">👾</div>
+      <div class="bar"><div id="hpBar"></div></div>
+
+      <!-- ✅ Time bar -->
+      <div class="bar" id="timeBarWrap" style="margin-top:8px;">
+        <div id="timeBar"></div>
+      </div>
+
+      <div class="sub" id="hpText" style="margin-top:6px;">HP -- / --</div>
+      <div class="sub" style="margin-top:8px;">答え入力→<b>Enter</b>で攻撃（テンキーOK）</div>
+      <div class="big" id="question">--</div>
+      <input class="answer" id="answer" type="tel" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="数字を入れてEnter">
+      <div class="toast good" id="toastGood">--</div>
+      <div class="toast bad" id="toastBad">--</div>
+      <div class="toast cheer" id="toastCheer">樹かんばれ🔥</div>
+      <div class="small" id="battleHint" style="margin-top:8px;">--</div>
+      <div class="hr"></div>
+      <div class="row">
+        <button class="btn secondary" id="backHome">🏠 戻る</button>
+        <button class="btn secondary" id="skipQ">⏭ 次</button>
+        <button class="btn" id="startBtn">▶ スタート</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row" style="justify-content:space-between;">
+        <div class="chip">🏆 今回の結果</div>
+        <div class="chip">💰 獲得：<b id="earned">0</b></div>
+      </div>
+      <div class="kpi" style="margin-top:10px;">
+        <div class="pill"><span class="small">スコア</span><b id="score">0</b></div>
+        <div class="pill"><span class="small">正解</span><b id="correct">0</b></div>
+        <div class="pill"><span class="small">最大コンボ</span><b id="maxCombo">0</b></div>
+      </div>
+      <div class="hr"></div>
+      <div class="small" id="resultText">スタート前やで。</div>
+    </div>
+  </div>
+
+  <!-- STORY -->
+  <div class="grid" id="view_story" style="display:none;">
+    <div class="card">
+      <div class="row" style="justify-content:space-between;">
+        <div class="chip">🧭 ストーリー</div>
+        <button class="btn secondary" id="storyToHome">🏠 戻る</button>
+      </div>
+      <div class="small" style="margin-top:8px;">ボスを倒したら次が解放。クリア条件は<b>「HPを0にする」</b>や。</div>
+      <div class="hr"></div>
+      <div class="list" id="stages"></div>
+    </div>
+  </div>
+
+  <!-- PRACTICE -->
+  <div class="grid" id="view_practice" style="display:none;">
+    <div class="card">
+      <div class="row" style="justify-content:space-between;">
+        <div class="chip">🎯 練習（苦手だけ）</div>
+        <button class="btn secondary" id="practiceToHome">🏠 戻る</button>
+      </div>
+      <div class="small" style="margin-top:8px;">練習は開始前に「正解◯回でクリア」が出るで。</div>
+      <div class="hr"></div>
+      <div class="list" id="drills"></div>
+    </div>
+  </div>
+
+  <!-- GACHA -->
+  <div class="grid" id="view_gacha" style="display:none;">
+    <div class="card">
+      <div class="row" style="justify-content:space-between;">
+        <div class="chip">🎰 ガチャ（称号）</div>
+        <button class="btn secondary" id="gachaToHome">🏠 戻る</button>
+      </div>
+      <div class="hr"></div>
+      <div class="row" style="justify-content:space-between;">
+        <div class="chip">💰 コイン：<b id="coins2">0</b></div>
+        <div class="row">
+          <button class="btn" id="roll1">1回（50）</button>
+          <button class="btn gold" id="roll10">10回（450）</button>
+        </div>
+      </div>
+      <div class="toast good" id="gachaToast">--</div>
+      <div class="hr"></div>
+      <div class="row" style="justify-content:space-between;">
+        <div class="chip">🎖 所持称号</div>
+        <button class="btn secondary" id="equipBest">レア装備</button>
+      </div>
+      <div class="list" id="collection" style="margin-top:10px;"></div>
+      <div class="small" style="margin-top:10px;">※称号は「気分」やけど、気分が一番強い。</div>
+    </div>
+  </div>
+
+  <!-- RANK -->
+  <div class="grid" id="view_rank" style="display:none;">
+    <div class="card">
+      <div class="row" style="justify-content:space-between;">
+        <div class="chip">🏁 30秒ランキング（この端末内）</div>
+        <div class="row">
+          <button class="btn secondary" id="rankToHome">🏠 戻る</button>
+          <button class="btn warn" id="clearRank">消す</button>
+        </div>
+      </div>
+      <div class="hr"></div>
+      <table style="width:100%;border-collapse:collapse;">
+        <thead>
+          <tr style="color:var(--muted);font-size:12px;">
+            <th style="text-align:left;padding:8px 8px;border-bottom:1px solid rgba(255,255,255,.08);">#</th>
+            <th style="text-align:left;padding:8px 8px;border-bottom:1px solid rgba(255,255,255,.08);">名前</th>
+            <th style="text-align:right;padding:8px 8px;border-bottom:1px solid rgba(255,255,255,.08);">スコア</th>
+            <th style="text-align:right;padding:8px 8px;border-bottom:1px solid rgba(255,255,255,.08);">日付</th>
+          </tr>
+        </thead>
+        <tbody id="rankTable"></tbody>
+      </table>
+      <div class="small" style="margin-top:10px;">※子のスマホで遊ぶと、そのスマホにランキングが残るで。</div>
+    </div>
+  </div>
+</div>
+
+<!-- Mode Intro Modal -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="sheet">
+    <div class="row" style="justify-content:space-between;">
+      <h2 id="modalTitle">--</h2>
+      <button class="btn secondary" id="modalClose">閉じる</button>
+    </div>
+    <div class="small" id="modalDesc" style="margin-top:6px;">--</div>
+    <div class="goal" id="modalGoal">🎯 目標：<b>--</b></div>
+    <div class="small" id="modalTips" style="margin-top:8px;">--</div>
+    <div class="row" style="margin-top:12px;">
+      <button class="btn block" id="modalStart">▶ スタート</button>
+    </div>
+  </div>
+</div>
+
+<div class="tabs">
+  <div class="tabbar">
+    <div class="tab active" data-tab="home">ホーム</div>
+    <div class="tab" data-tab="story">ストーリー</div>
+    <div class="tab" data-tab="time">30秒</div>
+    <div class="tab" data-tab="gacha">ガチャ</div>
+    <div class="tab" data-tab="rank">ランク</div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const $ = (id)=>document.getElementById(id);
+  const KEY="ki_math_rpg_v3_final";
+  const todayKey=()=>new Date().toISOString().slice(0,10);
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+  const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+  const pick=(arr)=>arr[rnd(0,arr.length-1)];
+  const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+  const vibrate=(ms)=>{ try{ if(navigator.vibrate) navigator.vibrate(ms);}catch{} };
+
+  // --- Sound (no files) ---
+  let audioCtx=null;
+  const sound={
+    on:true,
+    ensure(){ if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)(); },
+    beep(f=440,d=0.08,t="sine",v=0.05){
+      if(!sound.on) return;
+      sound.ensure();
+      const t0=audioCtx.currentTime;
+      const o=audioCtx.createOscillator();
+      const g=audioCtx.createGain();
+      o.type=t; o.frequency.value=f;
+      g.gain.setValueAtTime(v,t0);
+      g.gain.exponentialRampToValueAtTime(0.0001,t0+d);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(t0); o.stop(t0+d);
+    },
+    ok(){ sound.beep(660,.08,"triangle",.06); setTimeout(()=>sound.beep(880,.08,"triangle",.06),90); },
+    ng(){ sound.beep(220,.12,"sawtooth",.04); },
+    crit(){ sound.beep(990,.07,"square",.05); setTimeout(()=>sound.beep(1320,.07,"square",.05),70); },
+    roll(){ sound.beep(520,.05,"square",.035); setTimeout(()=>sound.beep(620,.06,"square",.035),70); setTimeout(()=>sound.beep(720,.07,"square",.035),150); }
+  };
+
+  // --- State ---
+  const base={
+    lv:1, xp:0,
+    coins:0,
+    title:"なし",
+    owned:{},
+    unlocked: { stage: 1 },
+    rank:[],
+    daily:{ date:"", goalType:"", goal:0, progress:0, claimed:false, reward:0 },
+    settings:{ sound:true, angel:true },
+  };
+  const load=()=>{ try{ const r=localStorage.getItem(KEY); return r?JSON.parse(r):null; }catch{ return null; } };
+  const state=Object.assign({}, base, load()||{});
+  state.owned = state.owned || {};
+  state.unlocked = state.unlocked || {stage:1};
+  state.rank = state.rank || [];
+  state.daily = Object.assign({}, base.daily, state.daily||{});
+  state.settings = Object.assign({}, base.settings, state.settings||{});
+  sound.on = !!state.settings.sound;
+
+  // --- Content tables ---
+  const STAGES = [
+    {id:1, name:"足し算の森", emoji:"🌿👾", mode:"add_easy", hp:80, time:35, reward:80},
+    {id:2, name:"繰り上がり山", emoji:"⛰️👾", mode:"add_carry", hp:90, time:35, reward:90},
+    {id:3, name:"引き算の谷", emoji:"🌑👾", mode:"sub_easy", hp:95, time:35, reward:100},
+    {id:4, name:"繰り下がり洞窟", emoji:"🕳️👾", mode:"sub_borrow", hp:105, time:35, reward:115},
+    {id:5, name:"九九アリーナ", emoji:"🏟️🤖", mode:"mul_99", hp:115, time:35, reward:130},
+    {id:6, name:"2桁×1桁工場", emoji:"🏭🤖", mode:"mul_2x1", hp:125, time:35, reward:150},
+    {id:7, name:"割り算の城", emoji:"🏰🛡️", mode:"div_exact", hp:135, time:35, reward:170},
+    {id:8, name:"あまりの魔王", emoji:"🔥👑", mode:"div_rem", hp:150, time:35, reward:220},
+  ];
+
+  const DRILLS = [
+    {id:"add_easy", title:"足し算（1桁）", meta:"まず勝ち癖。テンポ最優先。"},
+    {id:"add_carry", title:"足し算（繰り上がり）", meta:"10を作るのがコツ。"},
+    {id:"sub_easy", title:"引き算（繰り下がりなし）", meta:"減らす感覚を固める。"},
+    {id:"sub_borrow", title:"引き算（繰り下がり）", meta:"10を借りるだけ。"},
+    {id:"mul_99", title:"九九", meta:"反射になるまで小刻みに。"},
+    {id:"mul_2x1", title:"2桁×1桁", meta:"分けると速い。"},
+    {id:"div_exact", title:"割り算（割り切れる）", meta:"かけ算に戻して勝つ。"},
+    {id:"div_rem", title:"割り算（あまり）", meta:"まず商だけで勝つ（テンポ重視）。"},
+    {id:"mix", title:"ミックス", meta:"全部ランダムで総合戦。"},
+  ];
+
+  const TITLES = [
+    {name:"見習い", rar:"C"},
+    {name:"今日もえらい", rar:"C"},
+    {name:"樹の相棒", rar:"C"},
+    {name:"コンボ職人", rar:"R"},
+    {name:"暗算スナイパー", rar:"R"},
+    {name:"九九マスター", rar:"R"},
+    {name:"ボスキラー", rar:"R"},
+    {name:"算数の王", rar:"SR"},
+    {name:"神（かみ）", rar:"SR"},
+  ];
+  const rarW={C:72,R:24,SR:4};
+  const rarDot=r=>r==="SR"?"sr":(r==="R"?"r":"c");
+
+  // --- Daily quest ---
+  function makeDaily(){
+    const d=todayKey();
+    if(state.daily.date===d) return;
+    const types=[
+      {t:"combo", goal:rnd(6,12), reward:rnd(80,140)},
+      {t:"correct", goal:rnd(20,35), reward:rnd(70,130)},
+      {t:"boss", goal:1, reward:rnd(120,220)},
+      {t:"time", goal:rnd(140,220), reward:rnd(100,180)},
+    ];
+    const q=pick(types);
+    state.daily={date:d, goalType:q.t, goal:q.goal, progress:0, claimed:false, reward:q.reward};
+    save();
+  }
+  function dailyLabel(d){
+    if(d.goalType==="combo") return `最大コンボ ${d.goal} 以上`;
+    if(d.goalType==="correct") return `正解 ${d.goal} 回`;
+    if(d.goalType==="boss") return `ボスを 1 体撃破`;
+    if(d.goalType==="time") return `30秒で ${d.goal} 点以上`;
+    return "--";
+  }
+
+  // --- Save ---
+  function save(){ localStorage.setItem(KEY, JSON.stringify(state)); }
+
+  // --- Views / Tabs ---
+  const views={
+    home: $("view_home"),
+    battle: $("view_battle"),
+    story: $("view_story"),
+    practice: $("view_practice"),
+    gacha: $("view_gacha"),
+    rank: $("view_rank"),
+  };
+  function showView(name){
+    Object.values(views).forEach(v=>v.style.display="none");
+    views[name].style.display="grid";
+    const labels={home:"ホーム",story:"ストーリー",time:"30秒",gacha:"ガチャ",rank:"ランク",practice:"練習",battle:"バトル"};
+    $("modeLabel").textContent=labels[name]||"";
+    document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active", t.dataset.tab===name));
+  }
+
+  // --- Modal ---
+  const modal = $("modal");
+  let modalStartHandler=null;
+  function openModal({title, desc, goal, tips, onStart}){
+    $("modalTitle").textContent = title;
+    $("modalDesc").textContent = desc;
+    $("modalGoal").innerHTML = `🎯 目標：<b>${goal}</b>`;
+    $("modalTips").textContent = tips;
+    modal.classList.add("show");
+    modal.setAttribute("aria-hidden","false");
+    modalStartHandler = onStart;
+  }
+  function closeModal(){
+    modal.classList.remove("show");
+    modal.setAttribute("aria-hidden","true");
+    modalStartHandler = null;
+  }
+  $("modalClose").addEventListener("click", closeModal);
+  $("modalStart").addEventListener("click", ()=>{ const fn=modalStartHandler; closeModal(); if(fn) fn(); });
+
+  // --- Battle engine ---
+  const battle={
+    running:false,
+    kind:"",
+    mode:"add_easy",
+    bossId:0,
+    bossHP:100,
+    bossMax:100,
+    timeLeft:0,
+    timeMax:0,
+    score:0,
+    correct:0,
+    maxCombo:0,
+    combo:0,
+    wrongStreak:0,
+    earned:0,
+    goalText:"",
+    goalType:"",
+    goalValue:0,
+    q:{text:"", ans:"", hint:"", angel:""},
+  };
+  let timerHandle=null;
+
+  function setToast(id, text, show=true){
+    ["toastGood","toastBad","toastCheer"].forEach(x=>$(x).style.display="none");
+    if(!show) return;
+    $(id).textContent=text;
+    $(id).style.display="block";
+    $(id).classList.remove("pop"); void $(id).offsetWidth; $(id).classList.add("pop");
+  }
+
+  function setHP(){
+    const pct = battle.bossMax ? clamp((battle.bossHP/battle.bossMax)*100,0,100) : 0;
+    $("hpBar").style.width=pct+"%";
+  }
+
+  function updateTimeBar(){
+    const wrap = $("timeBarWrap");
+    const bar  = $("timeBar");
+    if(!wrap || !bar) return;
+
+    if(battle.kind === "time" && battle.timeMax > 0){
+      wrap.style.display = "block";
+      const percent = ((battle.timeMax - battle.timeLeft) / battle.timeMax) * 100;
+      bar.style.width = Math.max(0, Math.min(100, percent)) + "%";
+    }else{
+      wrap.style.display = "none";
+      bar.style.width = "0%";
+    }
+  }
+
+  function setHUD(){
+    $("timer").textContent = battle.running ? `${battle.timeLeft.toFixed(1)}s` : "--";
+    $("goalText").textContent = battle.goalText || "--";
+    $("combo").textContent = battle.combo;
+    $("correctHud").textContent = battle.correct;
+    $("scoreHud").textContent = battle.score;
+    $("score").textContent = battle.score;
+    $("correct").textContent = battle.correct;
+    $("maxCombo").textContent = battle.maxCombo;
+    $("earned").textContent = battle.earned;
+
+    // ボスHP表示（timeモード以外）
+    if (battle.kind !== "time") {
+      const cur = Math.max(0, Math.floor(battle.bossHP));
+      const max = Math.max(1, Math.floor(battle.bossMax));
+      $("hpText").textContent = `HP ${cur} / ${max}（0で撃破）`;
+    } else {
+      $("hpText").textContent = "30秒でスコアを稼ぐ（バーが右まで行ったら終了）";
+    }
+
+    updateTimeBar();
+  }
+
+  function focusAnswer(){ setTimeout(()=>{ $("answer").focus(); }, 10); }
+  function xpToNext(lv){ return 60 + lv*20; }
+
+  function angelExplain(mode, a, b, ans){
+    if(!state.settings.angel) return "";
+    const head = "天使：だいじょうぶ。いっしょにやろ。 ";
+    if(mode==="add_easy") return head + `「${a}+${b}」は、${a}から${b}回「+1」してOK。答えは ${ans}。`;
+    if(mode==="add_carry") return head + `10のまとまりを作ると楽。答えは ${ans}。`;
+    if(mode==="sub_easy") return head + `「${a}-${b}」は${a}から${b}だけ減らす。答えは ${ans}。`;
+    if(mode==="sub_borrow") return head + `1のくらいが足りない時は10を借りる。答えは ${ans}。`;
+    if(mode==="mul_99") return head + `「${a}×${b}」は「${a}を${b}回足す」でもOK。答えは ${ans}。`;
+    if(mode==="mul_2x1") return head + `${a}を(10の部分)+(1の部分)に分けて計算。答えは ${ans}。`;
+    if(mode==="div_exact") return head + `割り算は「何倍？」。${b}×?=${a} を探す。答えは ${ans}。`;
+    if(mode==="div_rem") return head + `まず「商」だけでOK。商は ${ans}。`;
+    return head + `答えは ${ans}。`;
+  }
+
+  function genQuestion(mode){
+    const L = clamp(state.lv, 1, 15);
+    let a=0,b=0, ans=0, text="", hint="", angel="";
+    if(mode==="add_easy"){
+      a=rnd(1,9); b=rnd(1,9); while(a+b>=10){a=rnd(1,9);b=rnd(1,9);}
+      ans=a+b; text=`${a} + ${b} = ?`; hint="指で数えてOK。";
+    }else if(mode==="add_carry"){
+      const max = (L<4)? 29 : (L<8? 59 : 99);
+      a=rnd(10,max); b=rnd(10,max);
+      ans=a+b; text=`${a} + ${b} = ?`; hint="10のまとまり作ると速い。";
+    }else if(mode==="sub_easy"){
+      a=rnd(10, 30 + L*3); b=rnd(0, a%10);
+      ans=a-b; text=`${a} - ${b} = ?`; hint="引く＝減らす。";
+    }else if(mode==="sub_borrow"){
+      a=rnd(20, 70 + L*3);
+      const a1=a%10;
+      const b1=rnd(a1+1,9);
+      let b10=rnd(0, Math.floor((a-1)/10));
+      b=b10*10+b1; if(b>=a) b=a-1;
+      ans=a-b; text=`${a} - ${b} = ?`; hint="10を借りる。";
+    }else if(mode==="mul_99"){
+      a=rnd(2,9); b=rnd(2,9);
+      ans=a*b; text=`${a} × ${b} = ?`; hint="九九。";
+    }else if(mode==="mul_2x1"){
+      a=rnd(10, 25 + L*4); b=rnd(2,9);
+      ans=a*b; text=`${a} × ${b} = ?`; hint="分けると速い。";
+    }else if(mode==="div_exact"){
+      b=rnd(2,9); const k=rnd(2, 6 + Math.floor(L/2)); a=b*k;
+      ans=k; text=`${a} ÷ ${b} = ?`; hint="b×?=a";
+    }else if(mode==="div_rem"){
+      b=rnd(2, 9); a=rnd(30 + L*4, 120 + L*6);
+      ans=Math.floor(a/b);
+      text=`${a} ÷ ${b} = ?（商）`; hint="まず商だけ。";
+    }else if(mode==="mix"){
+      return genQuestion(pick(["add_easy","add_carry","sub_easy","sub_borrow","mul_99","mul_2x1","div_exact"]));
+    }else{
+      return genQuestion("add_easy");
+    }
+    angel = angelExplain(mode, a, b, ans);
+    return {text, ans:String(ans), hint, angel};
+  }
+
+  function startBattle(kind, opts){
+    battle.kind = kind;
+    battle.mode = opts.mode;
+    battle.bossId = opts.bossId || 0;
+    battle.bossMax = opts.hp;
+    battle.bossHP = opts.hp;
+    battle.timeMax = opts.time;
+    battle.timeLeft = opts.time;
+    battle.score = 0;
+    battle.correct = 0;
+    battle.maxCombo = 0;
+    battle.combo = 0;
+    battle.wrongStreak = 0;
+    battle.earned = 0;
+    battle.goalText = opts.goalText || "--";
+    battle.goalType = opts.goalType || "";
+    battle.goalValue = opts.goalValue || 0;
+
+    $("bossName").textContent = opts.bossName;
+    $("bossEmoji").textContent = opts.bossEmoji;
+    $("battleHint").textContent = (opts.hint || "入力→Enterで攻撃。") + "｜正解＝攻撃 / HPが0で撃破！";
+
+    battle.q = genQuestion(battle.mode);
+    $("question").textContent = battle.q.text;
+    $("answer").value="";
+
+    setHP();
+    setHUD();
+    setToast("toastGood","▶ スタートで開戦", true);
+    $("resultText").textContent="スタート前やで。";
+
+    battle.running = false;
+    if(timerHandle){ clearInterval(timerHandle); timerHandle=null; }
+
+    showView("battle");
+    focusAnswer();
+  }
+
+  function begin(){
+    if(battle.running) return;
+    battle.running = true;
+
+    // ✅ 開始直後にバーを即反映（「伸びてない」体感を防ぐ）
+    updateTimeBar();
+
+    setToast("toastGood","いくで！🔥", true);
+    sound.beep(880,.08,"triangle",.06);
+    vibrate(25);
+    focusAnswer();
+
+    timerHandle = setInterval(()=>{
+      if(!battle.running) return;
+      battle.timeLeft -= 0.1;
+
+      if(battle.timeLeft <= 0){
+        battle.timeLeft = 0;
+
+        // ✅ 0秒表示を確実に反映
+        updateTimeBar();
+        $("timer").textContent = `0.0s`;
+
+        endBattle(false);
+        return;
+      }
+
+      $("timer").textContent = `${battle.timeLeft.toFixed(1)}s`;
+      updateTimeBar(); // ✅ 毎回バー更新
+    }, 100);
+  }
+
+  function nextQ(){
+    battle.q = genQuestion(battle.mode);
+    $("question").textContent = battle.q.text;
+    $("answer").value="";
+    focusAnswer();
+  }
+
+  function cheer(){
+    const lines=["樹かんばれ🔥","樹、次いける！","樹、落ち着いてOK","樹、ここが伸びしろや"];
+    setToast("toastCheer", pick(lines), true);
+    sound.beep(520,.10,"triangle",.05);
+    vibrate(30);
+    setTimeout(()=>{ $("toastCheer").style.display="none"; }, 950);
+  }
+  function hit(isCrit){
+    $("battleCard").classList.remove("flash"); void $("battleCard").offsetWidth; $("battleCard").classList.add("flash");
+    if(isCrit) sound.crit(); else sound.ok();
+    vibrate(isCrit?55:25);
+  }
+  function miss(){
+    $("battleCard").classList.remove("shake"); void $("battleCard").offsetWidth; $("battleCard").classList.add("shake");
+    sound.ng(); vibrate(20);
+  }
+
+  function bumpDailyOnCorrect(){
+    if(state.daily.date!==todayKey() || state.daily.claimed) return;
+    if(state.daily.goalType==="correct"){
+      state.daily.progress = Math.min(state.daily.goal, state.daily.progress + 1);
+    }
+  }
+  function bumpDailyOnCombo(){
+    if(state.daily.date!==todayKey() || state.daily.claimed) return;
+    if(state.daily.goalType==="combo"){
+      state.daily.progress = Math.max(state.daily.progress, battle.maxCombo);
+    }
+  }
+  function bumpDailyOnBoss(){
+    if(state.daily.date!==todayKey() || state.daily.claimed) return;
+    if(state.daily.goalType==="boss"){
+      state.daily.progress = Math.min(state.daily.goal, state.daily.progress + 1);
+    }
+  }
+  function bumpDailyOnTime(score){
+    if(state.daily.date!==todayKey() || state.daily.claimed) return;
+    if(state.daily.goalType==="time"){
+      state.daily.progress = Math.max(state.daily.progress, score);
+    }
+  }
+
+  function checkGoalClear(){
+    if(battle.goalType==="practice_correct"){
+      return battle.correct >= battle.goalValue;
+    }
+    return false;
+  }
+
+  function checkAnswer(){
+    if(!battle.running) return;
+    const raw = $("answer").value.trim();
+    if(!raw) return;
+    const val = raw.replace(/[^\d]/g,"");
+    const correctAns = battle.q.ans;
+
+    if(val === correctAns){
+      battle.correct++;
+      battle.combo++;
+      battle.maxCombo = Math.max(battle.maxCombo, battle.combo);
+      battle.wrongStreak = 0;
+
+      const crit = (battle.combo>0 && battle.combo%7===0);
+      const dmgBase = 6 + Math.min(18, battle.combo*2);
+      const dmg = crit ? Math.floor(dmgBase*1.8) : dmgBase;
+
+      if(battle.kind!=="time"){
+        battle.bossHP = Math.max(0, battle.bossHP - dmg);
+      }
+
+      battle.score += (10 + battle.combo) + (crit?20:0);
+      const coin = 4 + Math.min(10, Math.floor(battle.combo/2));
+      battle.earned += coin;
+
+      setToast("toastGood", crit ? `CRITICAL!! 🔥 +${coin}コイン` : `ナイス！ +${coin}コイン`, true);
+      hit(crit);
+
+      bumpDailyOnCorrect();
+      bumpDailyOnCombo();
+
+      setHP();
+      setHUD();
+
+      if(checkGoalClear()){
+        endBattle(true);
+        return;
+      }
+      if(battle.kind!=="time" && battle.bossHP<=0){
+        endBattle(true);
+        return;
+      }
+
+      nextQ();
+    }else{
+      battle.combo = 0;
+      battle.wrongStreak++;
+
+      if(state.settings.angel && battle.q.angel){
+        setToast("toastBad", `😇 ${battle.q.angel}`, true);
+      }else{
+        setToast("toastBad", `ちがう！ ヒント：${battle.q.hint}`, true);
+      }
+
+      miss();
+      if(battle.wrongStreak>=2){
+        cheer();
+        battle.wrongStreak=0;
+      }
+      nextQ();
+    }
+
+    // time mode: keep HP full bar
+    if(battle.kind==="time"){
+      battle.bossHP = battle.bossMax;
+      setHP();
+    }
+  }
+
+  function endBattle(victory){
+    battle.running=false;
+    if(timerHandle){ clearInterval(timerHandle); timerHandle=null; }
+
+    state.coins += battle.earned;
+
+    const xpGain = battle.correct * (victory?3:2) + Math.floor(battle.maxCombo/2);
+    state.xp += xpGain;
+    while(state.xp >= xpToNext(state.lv)){
+      state.xp -= xpToNext(state.lv);
+      state.lv++;
+      state.coins += 60;
+    }
+
+    if(battle.kind==="story"){
+      const st = STAGES.find(s=>s.id===battle.bossId);
+      if(victory && st){
+        if(state.unlocked.stage === st.id){
+          state.unlocked.stage = Math.min(STAGES.length, st.id+1);
+          state.coins += st.reward;
+        }
+        bumpDailyOnBoss();
+        $("resultText").textContent = `撃破！「${st.name}」クリア！ +${st.reward}(初回) / 経験値+${xpGain}`;
+        setToast("toastGood","撃破！！🔥 次いこ", true);
+      }else{
+        $("resultText").textContent = `TIME UP。でも強なったで。経験値+${xpGain}`;
+        setToast("toastBad","TIME UP！またいこ", true);
+      }
+    }else if(battle.kind==="time"){
+      bumpDailyOnTime(battle.score);
+      $("resultText").textContent = `30秒終了！スコア${battle.score} / 経験値+${xpGain}`;
+      setToast("toastGood","終了！更新狙お", true);
+
+      // ランキング：名前入力なしで自動登録
+      const autoName = (state.title && state.title !== "なし") ? state.title : "プレイヤー";
+      const suffix = String(Math.floor(Math.random()*90)+10);
+      const name = `${autoName} #${suffix}`;
+
+      state.rank.push({
+        name,
+        score: battle.score,
+        date: new Date().toLocaleDateString("ja-JP"),
+        iso: new Date().toISOString()
+      });
+      state.rank.sort((a,b)=>b.score-a.score || a.iso.localeCompare(b.iso));
+      state.rank = state.rank.slice(0,10);
+      renderRank();
+      save();
+
+    }else if(battle.kind==="practice"){
+      $("resultText").textContent = victory
+        ? `練習クリア！よくやった！ 経験値+${xpGain}`
+        : `TIME UP。でも練習した分だけ強い。経験値+${xpGain}`;
+      setToast("toastGood", victory ? "練習クリア！🎯" : "またいこ！", true);
+    }else if(battle.kind==="endless"){
+      $("resultText").textContent = victory ? `撃破！次も来るで（エンドレス）` : `TIME UP。次また更新しよ。`;
+    }
+
+    save();
+    renderAll();
+    setHUD();
+  }
+
+  // --- Starters with intro modal ---
+  function openStoryStage(stageId){
+    const s = STAGES.find(x=>x.id===stageId);
+    if(!s) return;
+
+    if(stageId > state.unlocked.stage){
+      alert("まだロック中や。前のボス倒して解放してな。");
+      return;
+    }
+
+    startBattle("story", {
+      bossId:s.id,
+      mode:s.mode,
+      bossName:s.name,
+      bossEmoji:s.emoji,
+      hp: s.hp + Math.floor((state.lv-1)*2),
+      time: s.time,
+      hint:"正解＝攻撃。コンボで火力UP。",
+      goalText:"HPを0にする",
+      goalType:"boss_hp",
+      goalValue:0,
+    });
+
+    openModal({
+      title:`🧭 ストーリー：${s.name}`,
+      desc:"正解すると攻撃してボスのHPが減る！HPが0になったら撃破（勝ち）やで。",
+      goal:`HPを0にする（制限 ${s.time} 秒）`,
+      tips:"コツ：最初はゆっくりでOK。ミス2回で『樹かんばれ🔥』が出る。",
+      onStart: ()=> begin()
+    });
+  }
+
+  function openPractice(modeId, title){
+    const goalCorrect = 18;
+    startBattle("practice", {
+      bossId:0,
+      mode:modeId,
+      bossName:`練習：${title}`,
+      bossEmoji:"🎯",
+      hp: 9999,
+      time: 45,
+      hint:"クリア条件は『正解数』。落ち着いて。",
+      goalText:`正解${goalCorrect}回`,
+      goalType:"practice_correct",
+      goalValue:goalCorrect,
+    });
+
+    openModal({
+      title:`🎯 練習：${title}`,
+      desc:"苦手だけ集中。ここで勝ち癖つけたらストーリーも伸びる。",
+      goal:`正解を ${goalCorrect} 回（制限 45 秒）`,
+      tips:"コツ：分からん時はスキップしてOK。テンポ優先でいこ。",
+      onStart: ()=> begin()
+    });
+  }
+
+  function openEndless(){
+    startBattle("endless", {
+      bossId:0,
+      mode:"mix",
+      bossName:"エンドレス・ミックス",
+      bossEmoji:"♾️👾",
+      hp: 140 + state.lv*6,
+      time: 50,
+      hint:"ミックス無限。どこまで行ける？",
+      goalText:"撃破を増やす",
+      goalType:"endless",
+      goalValue:0,
+    });
+
+    openModal({
+      title:"♾ エンドレス（ミックス）",
+      desc:"問題がどんどん変わる無限モード。",
+      goal:"できるだけ多く撃破（制限 50 秒）",
+      tips:"コツ：コンボで火力UP。ミスっても次の問題で取り返せる。",
+      onStart: ()=> begin()
+    });
+  }
+
+  function openTimeAttack(){
+    const target = (state.daily.goalType==="time") ? state.daily.goal : 180;
+
+    startBattle("time", {
+      bossId:0,
+      mode:"mix",
+      bossName:"30秒アタック",
+      bossEmoji:"⏱️💥",
+      hp: 9999,
+      time: 30,
+      hint:"30秒でスコア伸ばせ。",
+      goalText:`${target}点以上`,
+      goalType:"time_score",
+      goalValue:target,
+    });
+
+    // timeはHP意味ないので満タン扱い
+    battle.bossHP = 9999; battle.bossMax=9999; setHP(); setHUD();
+
+    openModal({
+      title:"⏱ 30秒タイムアタック",
+      desc:"30秒でスコアを稼ぐ。説明のあとに開始するから安心してな。",
+      goal:`スコア ${target} 点以上（制限 30 秒）`,
+      tips:"コツ：正解→コンボで加点が増える。ミスっても次で取り返せる。",
+      onStart: ()=> begin()
+    });
+  }
+
+  // --- Gacha ---
+  function rollOne(){
+    const bag=[];
+    for(const t of TITLES){
+      const w=rarW[t.rar]||1;
+      for(let i=0;i<w;i++) bag.push(t);
+    }
+    const got=pick(bag);
+    state.owned[got.name]=state.owned[got.name]||{rar:got.rar,count:0};
+    state.owned[got.name].count++;
+    return got;
+  }
+  function doRoll(n){
+    const cost = (n===10)?450:50;
+    if(state.coins < cost){
+      $("gachaToast").className="toast bad";
+      $("gachaToast").style.display="block";
+      $("gachaToast").textContent="コイン足りへん！ まず戦え🔥";
+      sound.ng(); vibrate(25);
+      return;
+    }
+    state.coins -= cost;
+    sound.roll(); vibrate(30);
+
+    const got=[];
+    for(let i=0;i<n;i++) got.push(rollOne());
+    const top = got.slice().sort((a,b)=>({SR:3,R:2,C:1}[b.rar]-({SR:3,R:2,C:1}[a.rar])))[0];
+
+    $("gachaToast").className="toast good";
+    $("gachaToast").style.display="block";
+    $("gachaToast").textContent = `GET！「${top.name}」(${top.rar})`;
+    if(top.rar==="SR"){ sound.crit(); vibrate(60); }
+
+    if(state.title==="なし"){ state.title = top.name; }
+    save();
+    renderAll();
+    setTimeout(()=>{ $("gachaToast").style.display="none"; }, 1200);
+  }
+  function equipMostRare(){
+    const order={C:1,R:2,SR:3};
+    let best=null;
+    for(const [name,info] of Object.entries(state.owned)){
+      if(!best || order[info.rar]>order[best.rar]) best={name,rar:info.rar};
+    }
+    state.title = best?best.name:"なし";
+    save(); renderAll();
+    sound.beep(740,.08,"triangle",.06);
+    vibrate(20);
+  }
+
+  // --- Rendering ---
+  function renderHome(){
+    $("lv").textContent = state.lv;
+    $("coins").textContent = state.coins;
+    $("coins2").textContent = state.coins;
+    $("title").textContent = state.title || "なし";
+
+    makeDaily();
+    const d=state.daily;
+    $("dailyText").textContent = dailyLabel(d);
+    $("dailyReward").textContent = `+${d.reward}`;
+    $("dailySub").textContent = `進捗：${d.progress}/${d.goal}　${d.claimed?"（受取済）":""}`;
+
+    const canClaim = !d.claimed && d.progress >= d.goal;
+    $("claimDaily").textContent = canClaim ? "受け取る（達成！）" : (d.claimed ? "受取済" : "未達成");
+    $("claimDaily").disabled = !canClaim;
+    $("claimDaily").className = canClaim ? "btn block" : "btn secondary block";
+  }
+
+  function renderStages(){
+    const box=$("stages");
+    box.innerHTML="";
+    STAGES.forEach(s=>{
+      const locked = s.id > state.unlocked.stage;
+      const div=document.createElement("div");
+      div.className="item";
+      div.innerHTML = `
+        <h3>${s.emoji} ${escapeHtml(s.name)}</h3>
+        <div class="meta">${locked?"🔒 ロック中":"✅ 挑戦OK"} / クリア条件：HPを0 / 時間 ${s.time}s</div>
+        <div style="margin-top:10px;">
+          <button class="${locked?"btn secondary block":"btn block"}" data-stage="${s.id}">${locked?"ロック中":"挑戦する"}</button>
+        </div>`;
+      box.appendChild(div);
+    });
+    box.querySelectorAll("button[data-stage]").forEach(b=>{
+      b.addEventListener("click", ()=> openStoryStage(Number(b.getAttribute("data-stage"))));
+    });
+  }
+
+  function renderDrills(){
+    const box=$("drills");
+    box.innerHTML="";
+    DRILLS.forEach(d=>{
+      const div=document.createElement("div");
+      div.className="item";
+      div.innerHTML = `
+        <h3>🎯 ${escapeHtml(d.title)}</h3>
+        <div class="meta">${escapeHtml(d.meta)}</div>
+        <div style="margin-top:10px;"><button class="btn block" data-drill="${d.id}" data-title="${escapeHtml(d.title)}">練習する</button></div>`;
+      box.appendChild(div);
+    });
+    box.querySelectorAll("button[data-drill]").forEach(b=>{
+      b.addEventListener("click", ()=>{
+        const id=b.getAttribute("data-drill");
+        const title=b.getAttribute("data-title");
+        openPractice(id, title);
+      });
+    });
+  }
+
+  function renderCollection(){
+    const entries=Object.entries(state.owned)
+      .map(([name,info])=>({name,rar:info.rar,count:info.count}))
+      .sort((a,b)=>({SR:3,R:2,C:1}[b.rar] - ({SR:3,R:2,C:1}[a.rar]) || b.count - a.count));
+
+    const box=$("collection");
+    box.innerHTML="";
+    if(entries.length===0){
+      box.innerHTML = `<div class="item"><h3>まだ称号なし</h3><div class="meta">戦ってコイン集めてガチャ回そ。</div></div>`;
+      return;
+    }
+    entries.forEach(e=>{
+      const div=document.createElement("div");
+      div.className="item";
+      div.innerHTML = `
+        <h3><span class="rar"><span class="dot ${rarDot(e.rar)}"></span>${e.rar}</span> ${escapeHtml(e.name)}</h3>
+        <div class="meta">所持：×${e.count}</div>
+        <div style="margin-top:10px;"><button class="btn secondary block" data-equip="${escapeHtml(e.name)}">装備</button></div>`;
+      box.appendChild(div);
+    });
+    box.querySelectorAll("button[data-equip]").forEach(b=>{
+      b.addEventListener("click", ()=>{
+        state.title = b.getAttribute("data-equip");
+        save(); renderAll();
+        sound.beep(740,.08,"triangle",.06);
+        vibrate(18);
+      });
+    });
+  }
+
+  function renderRank(){
+    const tbody=$("rankTable");
+    tbody.innerHTML="";
+    const rows=state.rank.slice(0,10);
+    if(rows.length===0){
+      tbody.innerHTML = `<tr><td colspan="4" style="padding:10px;color:var(--muted);">まだ記録がないで。30秒やってみ。</td></tr>`;
+      return;
+    }
+    rows.forEach((r,i)=>{
+      const tr=document.createElement("tr");
+      tr.innerHTML = `
+        <td style="padding:8px;border-bottom:1px solid rgba(255,255,255,.08);">${i+1}</td>
+        <td style="padding:8px;border-bottom:1px solid rgba(255,255,255,.08);">${escapeHtml(r.name)}</td>
+        <td style="padding:8px;border-bottom:1px solid rgba(255,255,255,.08);text-align:right;"><b>${r.score}</b></td>
+        <td style="padding:8px;border-bottom:1px solid rgba(255,255,255,.08);text-align:right;color:var(--muted);">${escapeHtml(r.date)}</td>`;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function renderAll(){
+    $("muteBtn").textContent = sound.on ? "🔊 ON" : "🔇 OFF";
+    $("angelBtn").textContent = state.settings.angel ? "😇 解説ON" : "😇 解説OFF";
+    renderHome();
+    renderStages();
+    renderDrills();
+    renderCollection();
+    renderRank();
+    setHUD();
+  }
+
+  // --- Wiring ---
+  document.querySelector(".tabbar").addEventListener("click",(e)=>{
+    const t=e.target.closest(".tab"); if(!t) return;
+    const tab=t.dataset.tab;
+
+    if(tab==="time"){ openTimeAttack(); return; }
+    if(tab==="home") { showView("home"); renderAll(); return; }
+    if(tab==="story"){ showView("story"); renderAll(); return; }
+    if(tab==="gacha"){ showView("gacha"); renderAll(); return; }
+    if(tab==="rank"){ showView("rank"); renderAll(); return; }
+  });
+
+  $("go_story").addEventListener("click", ()=>{ showView("story"); renderAll(); });
+  $("go_time").addEventListener("click", ()=> openTimeAttack());
+  $("go_endless").addEventListener("click", ()=> openEndless());
+  $("go_practice").addEventListener("click", ()=>{ showView("practice"); renderAll(); });
+  $("go_gacha").addEventListener("click", ()=>{ showView("gacha"); renderAll(); });
+  $("go_rank").addEventListener("click", ()=>{ showView("rank"); renderAll(); });
+
+  $("backHome").addEventListener("click", ()=>{
+    battle.running=false;
+    if(timerHandle){clearInterval(timerHandle);timerHandle=null;}
+    closeModal();
+    showView("home");
+    renderAll();
+  });
+  $("storyToHome").addEventListener("click", ()=>{ showView("home"); renderAll(); });
+  $("practiceToHome").addEventListener("click", ()=>{ showView("home"); renderAll(); });
+  $("gachaToHome").addEventListener("click", ()=>{ showView("home"); renderAll(); });
+  $("rankToHome").addEventListener("click", ()=>{ showView("home"); renderAll(); });
+
+  $("startBtn").addEventListener("click", begin);
+  $("skipQ").addEventListener("click", ()=>{ if(!battle.running) return; nextQ(); });
+  $("answer").addEventListener("keydown",(e)=>{ if(e.key==="Enter") checkAnswer(); });
+
+  $("muteBtn").addEventListener("click", ()=>{
+    sound.on = !sound.on;
+    state.settings.sound = sound.on;
+    save(); renderAll();
+  });
+
+  $("angelBtn").addEventListener("click", ()=>{
+    state.settings.angel = !state.settings.angel;
+    save(); renderAll();
+  });
+
+  $("saveBtn").addEventListener("click", ()=>{
+    save();
+    setToast("toastGood","保存したで！", true);
+    sound.beep(520,.06,"triangle",.05);
+    vibrate(12);
+  });
+
+  $("resetBtn").addEventListener("click", ()=>{
+    if(!confirm("ほんまにリセット？（全部消える）")) return;
+    localStorage.removeItem(KEY);
+    location.reload();
+  });
+
+  $("roll1").addEventListener("click", ()=>doRoll(1));
+  $("roll10").addEventListener("click", ()=>doRoll(10));
+  $("equipBest").addEventListener("click", ()=>equipMostRare());
+
+  $("clearRank").addEventListener("click", ()=>{
+    if(!confirm("ランキング消す？")) return;
+    state.rank=[]; save(); renderRank();
+  });
+
+  $("claimDaily").addEventListener("click", ()=>{
+    const d=state.daily;
+    const canClaim = !d.claimed && d.progress>=d.goal;
+    if(!canClaim) return;
+    d.claimed=true;
+    state.coins += d.reward;
+    save(); renderAll();
+    setToast("toastGood", `任務達成！ +${d.reward}コイン`, true);
+    sound.crit(); vibrate(60);
+  });
+
+  // 保険：モーダルが残ってクリック吸うのを防ぐ
+  window.addEventListener("load", ()=> closeModal());
+
+  // Init
+  makeDaily();
+  renderAll();
+  showView("home");
+})();
+</script>
+</body>
+</html>
